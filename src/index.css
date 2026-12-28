@@ -12,6 +12,7 @@ body {
   position: fixed;
   inset: 0;
   padding: 40px 16px;
+  overflow: hidden;
 }
 
 section { max-width: 520px; margin: 0 auto; }
@@ -44,3 +45,86 @@ input[type="range"] { width: 100%; height: 44px; accent-color: #e5383b; }
 }
 
 .meter strong { font-size: 34px; }
+
+/* Cards and labels go in front of the drawings */
+section, .meter { position: relative; z-index: 2; }
+
+.stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* A flat line at ground level. Things are placed above or below it */
+.world {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16vh;
+  height: 0;
+}
+
+.ground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60vh;
+  background: #4f9d52;
+  border-top: 14px solid #6fbf63;
+}
+
+.rope {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 3px);
+  width: 6px;
+  background: repeating-linear-gradient(#c98a4b 0 9px, #a66a32 9px 12px);
+}
+
+.cloud { position: absolute; width: 190px; opacity: 0.8; }
+
+.landmark { position: absolute; z-index: 1; width: min(42vw, 350px); }
+.right { left: calc(50% + 36px); }
+.left { right: calc(50% + 36px); }
+.landmark svg { display: block; width: 100%; overflow: visible; }
+
+/* The bottom of tall things fades away, because the ground is far below */
+.tall { mask-image: linear-gradient(black 55%, transparent); }
+
+.landmark p {
+  position: absolute;
+  bottom: calc(100% + 8px);     /* just above the drawing */
+  margin: 0;
+  padding: 6px 14px;
+  background: white;
+  border-radius: 14px;
+  font-size: 15px;
+}
+.left p { left: 6px; }          /* far from the thumb */
+.landmark strong { display: block; font-size: 17px; }
+
+.thumb {
+  position: absolute;
+  bottom: 16vh;
+  left: calc(50% - 106px);
+  width: 118px;
+}
+.thumb svg { display: block; overflow: visible; }
+
+/* Phones: a smaller thumb and smaller labels */
+@media (max-width: 600px) {
+  h1 { font-size: 34px; }
+  .thumb { width: 86px; left: calc(50% - 77px); }
+  .landmark p { padding: 5px 9px; font-size: 13px; }
+  .landmark strong { font-size: 14px; }
+}
+.box .rank { font-size: 22px; font-weight: 900; }
+
+button {
+  padding: 14px;
+  border: 0;
+  border-radius: 24px;
+  background: #14213d;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button.light { background: #dcecf7; color: #14213d; }

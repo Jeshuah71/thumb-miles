@@ -1,5 +1,6 @@
 import { useEffect, useState} from "react";
-import { GAP, getStops, heighAt, places, skyColor } from "./climb";
+import { GAP, getRank, getStops, heightAt, places, skyColor } from "./climb";
+import World from "./World";
 
 // How we estimate the distance
 const SCREEN_METERS = 0.14;   // A phone screen is about 14 cm tall
@@ -22,6 +23,7 @@ function formatDistance(meters: number) {
 function App() {
   const [hours, setHours] = useState(2);
   const [scrollY, setScrollY] = useState(0);
+  const [message, setMessage] = useState("");
 
   // Listen to the scroll for as long as the page is open
   useEffect(() => {
@@ -35,19 +37,30 @@ function App() {
 
   const stops = getStops(total);
   const climbPixels = (stops.length -1) * GAP;
-  const height = heighAt(scrollY, stops);
+  const height = heightAt(scrollY, stops);
   const next = places.find((place) => place.meters > height && place.meters < total);
 
   const atStart = scrollY < 80;
   const atEnd = scrollY > climbPixels - 80;
 
-
+  async function handleShare() {
+    setMessage("Making your picture...");
+    try {
+      await sharePicture({ distance: formatDistance(total), everests: everest, rank: getRank(total) });
+      setMessage("Done!");
+    } catch (error) {
+      // Closing the share menu isn't a real problem
+      const cancelled = error instanceof DOMException && error.name === "AbortError";
+      setMessage(cancelled ? "" : "Couldn't make the picture. Try again.");
+    }
+  }
 
   return (
     // This tall, empty box is what makes the page scroll
     <div style={{ height: `calc(100vh + ${climbPixels}px)`}}>
       {/* The stage never moves: only what is inside it changes */}
       <main className="stage" style={{ background: skyColor(height) }}>
+        <World scrollY={scrollY} height={height} total={total} />
         {atStart && (
           <section>
             <h1>How far did your thumb travel in 2026?</h1>
@@ -81,7 +94,11 @@ function App() {
           <section className="box">
             <p>In 2026, my thumb climbed</p>
             <p className="total">{formatDistance(total)}</p>
-            <p>That's about {everests} Mount Everests. I never left the couch.</p>
+            <p>That's about {everest} Mount Everests. I never left the couch.</p>
+            <p className="rank">{getRank(total)}</p>
+            <button onClick={handleShare}>Get my picture</button>
+            <button className="light" onClick={() => window.scrollTo(0, 0)}>Climb again</button>
+            <p aria-live="polite">{message}</p>
           </section>
         )}
       </main>

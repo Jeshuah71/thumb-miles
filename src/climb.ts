@@ -54,3 +54,12 @@ export function skyColor(meters: number) {
   const mixed = a.color.map((value, k) => Math.round(value + (b.color[k] - value) * t));
   return `rgb(${mixed.join(", ")})`;
 }
+
+// Title for each distance
+export function getRank(total: number) {
+  if (total < 20000) return "Casual hiker";
+  if (total < 50000) return "Cloud tourist";
+  if (total < 100000) return "Edge-of-space climber";
+  if (total < 400000) return "Thumb astronaut";
+  return "Officially in orbit";
+}
