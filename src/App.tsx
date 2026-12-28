@@ -1,6 +1,7 @@
 import { useEffect, useState} from "react";
 import { GAP, getRank, getStops, heightAt, places, skyColor } from "./climb";
 import World from "./World";
+import { sharePicture } from "./picture";
 
 // How we estimate the distance
 const SCREEN_METERS = 0.14;   // A phone screen is about 14 cm tall
@@ -78,6 +79,7 @@ function App() {
                 onChange={(event) => setHours(Number(event.target.value))}
               />
               <small>Estimate: one 14 cm phone screen every 5 seconds, every day.</small>
+              <small>No cookies, no accounts. Nothing you enter leaves your device.</small>
             </div>
             <p><strong>Scroll to start climbing</strong></p>
           </section>
