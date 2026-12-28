@@ -2,27 +2,45 @@
 
 body {
   margin: 0;
-  background: #9edcf7;      /* daytime sky */
   color: #14213d;
   font-family: system-ui, sans-serif;
   text-align: center;
 }
 
-main { max-width: 520px; margin: 0 auto; padding: 40px 16px; }
+/* Fixed to the screen, so it stays still while the page scrolls */
+.stage {
+  position: fixed;
+  inset: 0;
+  padding: 40px 16px;
+}
+
+section { max-width: 520px; margin: 0 auto; }
 
 h1 { margin: 0; font-size: 42px; line-height: 1.05; }
 
 .box {
   display: grid;
   gap: 8px;
-  margin: 20px 0;
+  margin: 20px auto;
   padding: 18px;
   background: white;
   border-radius: 22px;
 }
 
+.box p { margin: 0; }
 .box strong { font-size: 24px; }
 
 input[type="range"] { width: 100%; height: 44px; accent-color: #e5383b; }
 
-.total { margin: 0; font-size: 72px; font-weight: 900; color: #e5383b; }
+.box .total { font-size: 72px; font-weight: 900; line-height: 1.1; color: #e5383b; }
+
+/* The dark label that shows how high we are */
+.meter {
+  display: inline-grid;
+  padding: 10px 24px;
+  background: #14213d;
+  color: white;
+  border-radius: 20px;
+}
+
+.meter strong { font-size: 34px; }
